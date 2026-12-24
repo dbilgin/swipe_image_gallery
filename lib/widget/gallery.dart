@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:swipe_image_gallery/util/custom_keyboard_listener.dart';
 
 import '../swipe_image_gallery.dart';
@@ -29,21 +29,21 @@ class Gallery extends StatefulWidget {
     this.controller,
     this.onSwipe,
     this.heroProperties,
-  })  : assert(
-          (children != null &&
-                  children.length > 0 &&
-                  itemCount == null &&
-                  itemBuilder == null) ||
-              (itemCount != null &&
-                  itemCount > 0 &&
-                  itemBuilder != null &&
-                  children == null),
-        ),
-        assert(
-          (heroProperties != null &&
-                  heroProperties.length == (children?.length ?? itemCount)) ||
-              heroProperties == null,
-        );
+  }) : assert(
+         (children != null &&
+                 children.length > 0 &&
+                 itemCount == null &&
+                 itemBuilder == null) ||
+             (itemCount != null &&
+                 itemCount > 0 &&
+                 itemBuilder != null &&
+                 children == null),
+       ),
+       assert(
+         (heroProperties != null &&
+                 heroProperties.length == (children?.length ?? itemCount)) ||
+             heroProperties == null,
+       );
 
   final int initialIndex;
   final int dismissDragDistance;

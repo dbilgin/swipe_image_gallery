@@ -1,3 +1,8 @@
+## [0.12.0](https://github.com/dbilgin/swipe_image_gallery/releases/tag/v0.12.0)
+
+- **Breaking:** The gallery now uses the standalone `material_ui` package for the overlay surface and scroll behavior. Use Flutter 3.44 or later and Dart 3.12 or later.
+- Updated the example app to use the same Material widgets as the gallery.
+
 ## [0.11.0](https://github.com/dbilgin/swipe_image_gallery/releases/tag/v0.11.0)
 
 - Flutter version upgrade.

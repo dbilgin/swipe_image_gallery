@@ -1,9 +1,7 @@
-library swipe_image_gallery;
-
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'util/image_gallery_controller.dart';
 import 'util/image_gallery_hero_properties.dart';
@@ -20,7 +18,7 @@ class SwipeImageGallery<T> {
   /// [SwipeImageGallery] utilizes [PageView] and [InteractiveViewer] for its
   /// main functionality.
   ///
-  /// When showing a new gallery you can either use [images] or the
+  /// When showing a new gallery you can either use [children] or the
   /// [itemBuilder] and [itemCount] combination to add the images.
   ///
   /// Here's an example using the images:
@@ -358,7 +356,7 @@ class SwipeImageGallery<T> {
           barrierDismissible: true,
           fullscreenDialog: true,
           transitionDuration: Duration(milliseconds: transitionDuration),
-          pageBuilder: (_, __, ___) => content,
+          pageBuilder: (_, _, _) => content,
         ),
       );
     } else {
@@ -368,7 +366,7 @@ class SwipeImageGallery<T> {
         barrierColor: Colors.transparent,
         barrierDismissible: false,
         transitionDuration: Duration(milliseconds: transitionDuration),
-        pageBuilder: (_, __, ___) => content,
+        pageBuilder: (_, _, _) => content,
       );
     }
 

@@ -8,6 +8,10 @@ While it is intended for an image gallery different types of widgets can also be
 
 Add `swipe_image_gallery` as a [dependency in your pubspec.yaml file](https://flutter.io/platform-plugins/).
 
+Starting with 0.12.0, the gallery requires Flutter 3.44 and Dart 3.12 or later.
+If your app uses Material, follow [Flutter's migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui) to switch to `package:material_ui/material_ui.dart` so the gallery and your overlays share the same Material widgets and theme.
+Apps that still use `package:flutter/material.dart` can stay on `swipe_image_gallery: ^0.11.0` until they migrate.
+
 <h1>Usage</h1>
 
 ### With a List of Image Widgets

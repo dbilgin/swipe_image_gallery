@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:example/multi_hero_animation_screen.dart';
 import 'package:example/overlay_example.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:swipe_image_gallery/swipe_image_gallery.dart';
 
 void main() {
@@ -16,9 +16,7 @@ class ImageGalleryExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Image Gallery Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      theme: ThemeData(primarySwatch: Colors.blue),
       home: const ImageGalleryExamplesPage(
         title: 'Image Gallery Demo Home Page',
       ),
@@ -74,8 +72,9 @@ class ImageGalleryExamplesPage extends StatefulWidget {
 }
 
 class _ImageGalleryExamplesPageState extends State<ImageGalleryExamplesPage> {
-  ImageGalleryController galleryController =
-      ImageGalleryController(initialPage: 2);
+  ImageGalleryController galleryController = ImageGalleryController(
+    initialPage: 2,
+  );
   StreamController<Widget> overlayController =
       StreamController<Widget>.broadcast();
 
@@ -88,9 +87,7 @@ class _ImageGalleryExamplesPageState extends State<ImageGalleryExamplesPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: Container(
         padding: const EdgeInsets.all(16.0),
         child: ListView(
@@ -101,9 +98,11 @@ class _ImageGalleryExamplesPageState extends State<ImageGalleryExamplesPage> {
                   context: context,
                   children: remoteImages,
                   onSwipe: (index) {
-                    overlayController.add(OverlayExample(
-                      title: '${index + 1}/${remoteImages.length}',
-                    ));
+                    overlayController.add(
+                      OverlayExample(
+                        title: '${index + 1}/${remoteImages.length}',
+                      ),
+                    );
                   },
                   overlayController: overlayController,
                   initialOverlay: OverlayExample(
@@ -125,17 +124,13 @@ class _ImageGalleryExamplesPageState extends State<ImageGalleryExamplesPage> {
               child: const Text('Open Gallery With URLs'),
             ),
             ElevatedButton(
-              onPressed: () => SwipeImageGallery(
-                context: context,
-                children: widgets,
-              ).show(),
+              onPressed: () =>
+                  SwipeImageGallery(context: context, children: widgets).show(),
               child: const Text('Open Gallery With Widgets'),
             ),
             ElevatedButton(
-              onPressed: () => SwipeImageGallery(
-                context: context,
-                children: assets,
-              ).show(),
+              onPressed: () =>
+                  SwipeImageGallery(context: context, children: assets).show(),
               child: const Text('Open Gallery With Assets'),
             ),
             ElevatedButton(
@@ -173,14 +168,12 @@ class _ImageGalleryExamplesPageState extends State<ImageGalleryExamplesPage> {
                 context: context,
                 children: [assets[0]],
                 heroProperties: [
-                  const ImageGalleryHeroProperties(tag: 'imageId1')
+                  const ImageGalleryHeroProperties(tag: 'imageId1'),
                 ],
               ).show(),
               child: const Hero(
                 tag: 'imageId1',
-                child: Image(
-                  image: AssetImage('assets/1.jpeg'),
-                ),
+                child: Image(image: AssetImage('assets/1.jpeg')),
               ),
             ),
             ElevatedButton(
