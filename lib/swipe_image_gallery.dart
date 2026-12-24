@@ -18,7 +18,7 @@ class SwipeImageGallery<T> {
   /// [SwipeImageGallery] utilizes [PageView] and [InteractiveViewer] for its
   /// main functionality.
   ///
-  /// When showing a new gallery you can either use [images] or the
+  /// When showing a new gallery you can either use [children] or the
   /// [itemBuilder] and [itemCount] combination to add the images.
   ///
   /// Here's an example using the images:
