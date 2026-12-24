@@ -17,10 +17,13 @@ jobs:
         uses: flutter-actions/setup-flutter@v3
         with:
           channel: stable
-          version: 3.35.2
+          version: 3.50.3
 
       - name: Install dependencies
         run: flutter pub get
 
       - name: Run Flutter Linter
         run: flutter analyze
+
+      - name: Run widget tests
+        run: flutter test

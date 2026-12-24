@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:swipe_image_gallery/swipe_image_gallery.dart';
 
 const assets = [
@@ -21,16 +21,8 @@ class _MultiHeroAnimationScreenState extends State<MultiHeroAnimationScreen> {
     const ImageGalleryHeroProperties(tag: 'imageId2'),
   ];
   final imageWidgets = [
-    SizedBox(
-      height: 125,
-      width: 250,
-      child: assets[0],
-    ),
-    SizedBox(
-      height: 125,
-      width: 250,
-      child: assets[1],
-    )
+    SizedBox(height: 125, width: 250, child: assets[0]),
+    SizedBox(height: 125, width: 250, child: assets[1]),
   ];
 
   void openGallery(int initialIndex) async {
@@ -44,10 +36,18 @@ class _MultiHeroAnimationScreenState extends State<MultiHeroAnimationScreen> {
     ).show();
   }
 
-  Widget getPlaceholder(BuildContext context, Size heroSize, Widget child, int index) =>
-      currentIndex == index ? const SizedBox(height: 125, width: 250) : child;
+  Widget getPlaceholder(
+    BuildContext context,
+    Size heroSize,
+    Widget child,
+    int index,
+  ) => currentIndex == index ? const SizedBox(height: 125, width: 250) : child;
 
-  Widget getFlightShuttleBuilder(Animation<double> animation, HeroFlightDirection heroFlightDirection, int index) {
+  Widget getFlightShuttleBuilder(
+    Animation<double> animation,
+    HeroFlightDirection heroFlightDirection,
+    int index,
+  ) {
     animation.addStatusListener((status) {
       if (status == AnimationStatus.dismissed &&
           heroFlightDirection == HeroFlightDirection.pop) {
@@ -60,9 +60,7 @@ class _MultiHeroAnimationScreenState extends State<MultiHeroAnimationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Single Hero Animation'),
-      ),
+      appBar: AppBar(title: const Text('Single Hero Animation')),
       body: Row(
         children: [
           Expanded(
@@ -70,21 +68,18 @@ class _MultiHeroAnimationScreenState extends State<MultiHeroAnimationScreen> {
               onTap: () => openGallery(0),
               child: Hero(
                 tag: 'imageId1',
-                flightShuttleBuilder: (
-                  flightContext,
-                  animation,
-                  flightDirection,
-                  fromHeroContext,
-                  toHeroContext,
-                ) =>
-                    getFlightShuttleBuilder(animation, flightDirection, 0),
+                flightShuttleBuilder:
+                    (
+                      flightContext,
+                      animation,
+                      flightDirection,
+                      fromHeroContext,
+                      toHeroContext,
+                    ) => getFlightShuttleBuilder(animation, flightDirection, 0),
                 placeholderBuilder: (context, heroSize, child) =>
                     getPlaceholder(context, heroSize, child, 0),
                 child: currentIndex == 0
-                    ? const SizedBox(
-                        height: 125,
-                        width: 250,
-                      )
+                    ? const SizedBox(height: 125, width: 250)
                     : imageWidgets[0],
               ),
             ),
@@ -94,21 +89,18 @@ class _MultiHeroAnimationScreenState extends State<MultiHeroAnimationScreen> {
               onTap: () => openGallery(1),
               child: Hero(
                 tag: 'imageId2',
-                flightShuttleBuilder: (
-                  flightContext,
-                  animation,
-                  flightDirection,
-                  fromHeroContext,
-                  toHeroContext,
-                ) =>
-                    getFlightShuttleBuilder(animation, flightDirection, 1),
+                flightShuttleBuilder:
+                    (
+                      flightContext,
+                      animation,
+                      flightDirection,
+                      fromHeroContext,
+                      toHeroContext,
+                    ) => getFlightShuttleBuilder(animation, flightDirection, 1),
                 placeholderBuilder: (context, heroSize, child) =>
                     getPlaceholder(context, heroSize, child, 1),
                 child: currentIndex == 1
-                    ? const SizedBox(
-                        height: 125,
-                        width: 250,
-                      )
+                    ? const SizedBox(height: 125, width: 250)
                     : imageWidgets[1],
               ),
             ),

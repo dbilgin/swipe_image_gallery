@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../util/image_gallery_hero_properties.dart';
 
@@ -85,8 +85,10 @@ class _InteractivePageState extends State<InteractivePage>
   }
 
   void animateDragPosition(double offsetY) {
-    final offsetTween = Tween<double>(begin: offsetY, end: 0)
-        .animate(_translateToCenterController);
+    final offsetTween = Tween<double>(
+      begin: offsetY,
+      end: 0,
+    ).animate(_translateToCenterController);
     void animationListener() {
       setState(() {
         _dragPosition = widget.scrollDirection == Axis.horizontal
@@ -142,10 +144,22 @@ class _InteractivePageState extends State<InteractivePage>
       const scaleMultiplier = 2.0;
 
       final zoomedMatrix = Matrix4(
-        scaleMultiplier, 0.0, 0.0, 0, //
-        0.0, scaleMultiplier, 0.0, 0, //
-        0.0, 0.0, 1.0, 0.0, //
-        x, y, 0.0, 1.0, //
+        scaleMultiplier,
+        0.0,
+        0.0,
+        0, //
+        0.0,
+        scaleMultiplier,
+        0.0,
+        0, //
+        0.0,
+        0.0,
+        1.0,
+        0.0, //
+        x,
+        y,
+        0.0,
+        1.0, //
       );
 
       animateZoom(
@@ -199,36 +213,42 @@ class _InteractivePageState extends State<InteractivePage>
             bottom: -_dragPosition.dy,
             right: -_dragPosition.dx,
             child: GestureDetector(
-              onVerticalDragStart: _zoomed ||
+              onVerticalDragStart:
+                  _zoomed ||
                       widget.scrollDirection == Axis.vertical ||
                       !widget.dragEnabled
                   ? null
                   : (_) {
                       _translateToCenterController.reset();
                     },
-              onVerticalDragUpdate: _zoomed ||
+              onVerticalDragUpdate:
+                  _zoomed ||
                       widget.scrollDirection == Axis.vertical ||
                       !widget.dragEnabled
                   ? null
                   : onDragUpdateHandler,
-              onVerticalDragEnd: _zoomed ||
+              onVerticalDragEnd:
+                  _zoomed ||
                       widget.scrollDirection == Axis.vertical ||
                       !widget.dragEnabled
                   ? null
                   : onDragEndHandler,
-              onHorizontalDragStart: _zoomed ||
+              onHorizontalDragStart:
+                  _zoomed ||
                       widget.scrollDirection == Axis.horizontal ||
                       !widget.dragEnabled
                   ? null
                   : (_) {
                       _translateToCenterController.reset();
                     },
-              onHorizontalDragUpdate: _zoomed ||
+              onHorizontalDragUpdate:
+                  _zoomed ||
                       widget.scrollDirection == Axis.horizontal ||
                       !widget.dragEnabled
                   ? null
                   : onDragUpdateHandler,
-              onHorizontalDragEnd: _zoomed ||
+              onHorizontalDragEnd:
+                  _zoomed ||
                       widget.scrollDirection == Axis.horizontal ||
                       !widget.dragEnabled
                   ? null

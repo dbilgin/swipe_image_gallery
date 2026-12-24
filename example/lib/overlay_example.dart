@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OverlayExample extends StatelessWidget {
-  const OverlayExample({
-    super.key,
-    required this.title,
-  });
+  const OverlayExample({super.key, required this.title});
   final String title;
 
   @override
